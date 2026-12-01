@@ -124,7 +124,7 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -952,7 +952,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 200;
+      z-index: 9999;
       overflow-y: auto;
     }
 
@@ -970,6 +970,8 @@
       flex-direction: column;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
       overflow: hidden;
+      position: relative;
+      z-index: 10000;
     }
 
     .modal-card.narrow {
@@ -1147,7 +1149,7 @@
       font-size: 13px;
       font-weight: 600;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-      z-index: 300;
+      z-index: 10050;
       display: none;
       max-width: 380px;
     }
@@ -1174,20 +1176,6 @@
       padding: 10px 12px;
       font-size: 11.5px;
       margin-bottom: 14px;
-    }
-
-    .code-snippet-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: 6px;
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11px;
-      line-height: 1.45;
-      max-height: 220px;
-      overflow: auto;
-      white-space: pre;
-      margin-top: 8px;
     }
 
     @media (max-width: 900px) {
@@ -1229,7 +1217,7 @@
 
   <!-- Top Navigation -->
   <header class="topbar">
-    <div class="brand-group" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <div class="brand-group" id="brandHomeBtn">
       <div class="brand-logo">
         <span class="brand-mark">EC</span>
         <div><span id="brandNameDisplay">Ektab</span> <span class="highlight">Computer</span></div>
@@ -1241,16 +1229,16 @@
       </div>
     </div>
 
-    <nav class="nav-actions">
-      <button type="button" class="nav-link" onclick="openInfoModal('tax-services')">Tax Services</button>
-      <button type="button" class="nav-link" onclick="openInfoModal('fee-pass')">Fee Pass</button>
-      <button type="button" class="nav-link" onclick="openInfoModal('language')">English</button>
-      <button type="button" class="nav-link" onclick="openTicketModal()">Raise Ticket</button>
-      <button type="button" class="btn-dashboard" onclick="openUserDashboard()">
+    <nav class="nav-actions" aria-label="Primary Navigation">
+      <button type="button" class="nav-link" id="navTaxServices">Tax Services</button>
+      <button type="button" class="nav-link" id="navFeePass">Fee Pass</button>
+      <button type="button" class="nav-link" id="navLangBtn">English</button>
+      <button type="button" class="nav-link" id="navRaiseTicket">Raise Ticket</button>
+      <button type="button" class="btn-dashboard" id="navDashboardBtn">
         <span>Dashboard</span>
         <small id="navDashboardSub">(Check ITR Status, ITR Documents, e-Verify)</small>
       </button>
-      <button type="button" class="btn-admin" onclick="openAdminGate()">
+      <button type="button" class="btn-admin" id="navAdminBtn">
         <span>Admin Panel</span>
       </button>
     </nav>
@@ -1357,11 +1345,11 @@
             </label>
             <div id="userTypeGroup" class="radio-row">
               <label class="radio-label">
-                <input type="radio" name="userType" value="Partner" checked onchange="recalculateFees()" />
+                <input type="radio" name="userType" value="Partner" checked />
                 <span>Partner</span>
               </label>
               <label class="radio-label">
-                <input type="radio" name="userType" value="Individual / Citizen" onchange="recalculateFees()" />
+                <input type="radio" name="userType" value="Individual / Citizen" />
                 <span>Individual / Citizen</span>
               </label>
             </div>
@@ -1416,7 +1404,7 @@
         <div id="bankAccountsContainer"></div>
 
         <div class="add-bank-right">
-          <button type="button" class="btn-add-outline" onclick="addBankRow()">
+          <button type="button" class="btn-add-outline" id="addBankRowBtn">
             <span>Add More Banks</span>
             <strong>⊕</strong>
           </button>
@@ -1427,13 +1415,13 @@
           <div class="fy-options">
             <label class="fy-pill-wrap">
               <span class="badge-tag badge-back">Back Year (ITR-U)</span>
-              <input type="radio" name="taxYearType" value="back" onchange="recalculateFees()" />
+              <input type="radio" name="taxYearType" value="back" />
               <span>F.Y.2021 to 2025</span>
             </label>
 
             <label class="fy-pill-wrap">
               <span class="badge-tag badge-current">Current Year</span>
-              <input type="radio" name="taxYearType" value="current" checked onchange="recalculateFees()" />
+              <input type="radio" name="taxYearType" value="current" checked />
               <span>F.Y.2025-26 (A.Y.2026-27)</span>
             </label>
           </div>
@@ -1506,15 +1494,15 @@
           </div>
 
           <div class="doc-drop-box">
-            <button type="button" class="doc-badge-del" title="Clear selected documents" onclick="clearDocuments()">🗑</button>
+            <button type="button" class="doc-badge-del" id="clearDocsBadgeBtn" title="Clear selected documents">🗑</button>
             <span>📎</span>
             <span style="color:#dc2626;font-weight:700;font-size:12px;">Supporting Documents (Form 16, Form 16A, AIS, etc.) (Optional)</span>
-            <input id="docFileInput" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.xls,.xlsx,.csv,.doc,.docx" style="display:none;" onchange="handleFilesSelected(event)" />
+            <input id="docFileInput" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.xls,.xlsx,.csv,.doc,.docx" style="display:none;" />
           </div>
 
           <div>
             <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Upload file size less than 5 MB each.</div>
-            <button type="button" class="btn-add-outline" onclick="document.getElementById('docFileInput').click()">
+            <button type="button" class="btn-add-outline" id="addDocsBtn">
               <span>Add Documents</span>
               <strong>⊕</strong>
             </button>
@@ -1573,36 +1561,36 @@
         <span>✓ Helpline: <strong id="footerHelpline">Not Configured</strong></span>
       </div>
       <div class="footer-links">
-        <button type="button" onclick="openUserDashboard('status')">ITR Status</button>
-        <button type="button" onclick="openUserDashboard('docs')">E Verify &amp; Docs</button>
-        <button type="button" onclick="openTicketModal()">Raise Ticket</button>
+        <button type="button" id="footerStatusBtn">ITR Status</button>
+        <button type="button" id="footerDocsBtn">E Verify &amp; Docs</button>
+        <button type="button" id="footerTicketBtn">Raise Ticket</button>
       </div>
     </div>
     <div class="footer-bottom">
       <div>© <span id="footerYear">2026</span> <strong id="footerBrand">Ektab Computer</strong>. All Rights Reserved.</div>
       <div>
-        <a href="#top" onclick="openInfoModal('terms');return false;">Terms &amp; Conditions</a> |
-        <a href="#top" onclick="openInfoModal('privacy');return false;">Privacy Policy</a>
+        <button type="button" class="nav-link" style="padding:0;font-size:11.5px;color:#0284c7;" id="footerTermsBtn">Terms &amp; Conditions</button> |
+        <button type="button" class="nav-link" style="padding:0;font-size:11.5px;color:#0284c7;" id="footerPrivacyBtn">Privacy Policy</button>
       </div>
     </div>
   </footer>
 
   <!-- Floating Action Buttons -->
-  <button type="button" class="fab-bell" title="Recent Portal Updates" onclick="openUserDashboard('status')">🔔</button>
-  <button type="button" class="fab-chat" title="Support &amp; Ticket Desk" onclick="openTicketModal()">💬</button>
+  <button type="button" class="fab-bell" id="fabBellBtn" title="Recent Portal Updates">🔔</button>
+  <button type="button" class="fab-chat" id="fabChatBtn" title="Support &amp; Ticket Desk">💬</button>
 
   <!-- User Dashboard Modal -->
   <div id="userDashboardModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="userDashTitle">
     <div class="modal-card">
       <div class="modal-header teal">
         <h3 id="userDashTitle">Ektab Computer — Client &amp; Filing Dashboard</h3>
-        <button type="button" class="modal-close" onclick="closeModal('userDashboardModal')">✕</button>
+        <button type="button" class="modal-close" data-close-modal="userDashboardModal">✕</button>
       </div>
       <div class="modal-body">
-        <div class="dash-tabs">
-          <button type="button" class="tab-btn active" data-utab="status" onclick="switchUserTab('status')">ITR Applications &amp; Status</button>
-          <button type="button" class="tab-btn" data-utab="docs" onclick="switchUserTab('docs')">Uploaded Documents &amp; Receipts</button>
-          <button type="button" class="tab-btn" data-utab="tickets" onclick="switchUserTab('tickets')">Support Tickets</button>
+        <div class="dash-tabs" id="userDashTabs">
+          <button type="button" class="tab-btn active" data-utab="status">ITR Applications &amp; Status</button>
+          <button type="button" class="tab-btn" data-utab="docs">Uploaded Documents &amp; Receipts</button>
+          <button type="button" class="tab-btn" data-utab="tickets">Support Tickets</button>
         </div>
         <div id="userTabContent"></div>
       </div>
@@ -1614,9 +1602,9 @@
     <div class="modal-card narrow">
       <div class="modal-header">
         <h3 id="adminLoginTitle">Admin Login — Ektab Computer</h3>
-        <button type="button" class="modal-close" onclick="closeModal('adminLoginModal')">✕</button>
+        <button type="button" class="modal-close" data-close-modal="adminLoginModal">✕</button>
       </div>
-      <form id="adminLoginForm" class="modal-body" onsubmit="handleAdminLogin(event)">
+      <form id="adminLoginForm" class="modal-body">
         <div class="info-box">
           Enter both your <strong>Admin ID</strong> and <strong>Admin Password</strong> to access the management console. Initial credentials: ID <code>admin</code> / Password <code>admin123</code> (change in Admin Security after login).
         </div>
@@ -1629,7 +1617,7 @@
           <input id="adminPasswordInput" type="password" class="form-control" placeholder="Enter Admin Password" autocomplete="current-password" required />
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button type="button" class="btn-sm" onclick="closeModal('adminLoginModal')">Cancel</button>
+          <button type="button" class="btn-sm" data-close-modal="adminLoginModal">Cancel</button>
           <button type="submit" class="btn-sm primary">Login to Admin Panel</button>
         </div>
       </form>
@@ -1645,20 +1633,20 @@
           <small id="adminSessionInfo" style="color:#94a3b8;font-size:11px;"></small>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <button type="button" class="btn-sm primary" onclick="downloadUpdatedHtml()">Export Updated index.html</button>
-          <button type="button" class="btn-sm" onclick="logoutAdmin()">Logout</button>
-          <button type="button" class="modal-close" onclick="closeModal('adminDashboardModal')">✕</button>
+          <button type="button" class="btn-sm primary" id="exportUpdatedHtmlBtn">Export Updated index.html</button>
+          <button type="button" class="btn-sm" id="logoutAdminBtn">Logout</button>
+          <button type="button" class="modal-close" data-close-modal="adminDashboardModal">✕</button>
         </div>
       </div>
       <div class="modal-body">
-        <div class="dash-tabs">
-          <button type="button" class="tab-btn active" data-atab="overview" onclick="switchAdminTab('overview')">Overview</button>
-          <button type="button" class="tab-btn" data-atab="applications" onclick="switchAdminTab('applications')">ITR Applications</button>
-          <button type="button" class="tab-btn" data-atab="pricing" onclick="switchAdminTab('pricing')">Pricing &amp; Margin</button>
-          <button type="button" class="tab-btn" data-atab="razorpay" onclick="switchAdminTab('razorpay')">Razorpay Gateway</button>
-          <button type="button" class="tab-btn" data-atab="cms" onclick="switchAdminTab('cms')">Banner &amp; Branding</button>
-          <button type="button" class="tab-btn" data-atab="tickets" onclick="switchAdminTab('tickets')">Tickets &amp; Backend</button>
-          <button type="button" class="tab-btn" data-atab="security" onclick="switchAdminTab('security')">Admin ID &amp; Password</button>
+        <div class="dash-tabs" id="adminDashTabs">
+          <button type="button" class="tab-btn active" data-atab="overview">Overview</button>
+          <button type="button" class="tab-btn" data-atab="applications">ITR Applications</button>
+          <button type="button" class="tab-btn" data-atab="pricing">Pricing &amp; Margin</button>
+          <button type="button" class="tab-btn" data-atab="razorpay">Razorpay Gateway</button>
+          <button type="button" class="tab-btn" data-atab="cms">Banner &amp; Branding</button>
+          <button type="button" class="tab-btn" data-atab="tickets">Tickets &amp; Backend</button>
+          <button type="button" class="tab-btn" data-atab="security">Admin ID &amp; Password</button>
         </div>
         <div id="adminTabContent"></div>
       </div>
@@ -1670,9 +1658,9 @@
     <div class="modal-card narrow">
       <div class="modal-header teal">
         <h3 id="ticketModalTitle">Raise Support Ticket — Ektab Computer</h3>
-        <button type="button" class="modal-close" onclick="closeModal('ticketModal')">✕</button>
+        <button type="button" class="modal-close" data-close-modal="ticketModal">✕</button>
       </div>
-      <form id="ticketForm" class="modal-body" onsubmit="submitSupportTicket(event)">
+      <form id="ticketForm" class="modal-body">
         <div class="field-group" style="margin-bottom:12px;">
           <label class="field-label-row" for="ticketName">Your Name <span class="req">*</span></label>
           <input id="ticketName" type="text" class="form-control" required placeholder="Full Name" />
@@ -1695,7 +1683,7 @@
           <textarea id="ticketMessage" rows="3" class="form-textarea" required placeholder="Describe your query clearly..."></textarea>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button type="button" class="btn-sm" onclick="closeModal('ticketModal')">Cancel</button>
+          <button type="button" class="btn-sm" data-close-modal="ticketModal">Cancel</button>
           <button type="submit" class="btn-sm primary">Submit Ticket</button>
         </div>
       </form>
@@ -1707,7 +1695,7 @@
     <div class="modal-card narrow">
       <div class="modal-header teal">
         <h3 id="infoModalTitle">Information</h3>
-        <button type="button" class="modal-close" onclick="closeModal('infoModal')">✕</button>
+        <button type="button" class="modal-close" data-close-modal="infoModal">✕</button>
       </div>
       <div id="infoModalBody" class="modal-body" style="font-size:13px;color:#374151;"></div>
     </div>
@@ -1715,12 +1703,12 @@
 
   <script>
     const STORAGE_KEYS = {
-      CONFIG: "ektab_itr_config_v3",
-      APPS: "ektab_itr_applications_v3",
-      TICKETS: "ektab_itr_tickets_v3",
-      LOGS: "ektab_itr_audit_logs_v3",
-      AUTH: "ektab_itr_admin_hash_v3",
-      SESSION: "ektab_itr_admin_session_v3"
+      CONFIG: "ektab_itr_config_v4",
+      APPS: "ektab_itr_applications_v4",
+      TICKETS: "ektab_itr_tickets_v4",
+      LOGS: "ektab_itr_audit_logs_v4",
+      AUTH: "ektab_itr_admin_hash_v4",
+      SESSION: "ektab_itr_admin_session_v4"
     };
 
     const DEFAULT_CONFIG = {
@@ -1756,7 +1744,7 @@
 
     function simpleSaltedHash(adminId, password) {
       const normalizedId = String(adminId || "").trim().toLowerCase();
-      const raw = `ektab-auth::${normalizedId}::${String(password || "")}`;
+      const raw = "ektab-auth::" + normalizedId + "::" + String(password || "");
       let h1 = 0x811c9dc5;
       let h2 = 0x01000193;
       for (let i = 0; i < raw.length; i++) {
@@ -1765,7 +1753,7 @@
         h1 = Math.imul(h1, 0x01000193);
         h2 = Math.imul(h2 ^ c, 0x27d4eb2d);
       }
-      return `${(h1 >>> 0).toString(16).padStart(8, "0")}${(h2 >>> 0).toString(16).padStart(8, "0")}`;
+      return (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
     }
 
     const DEFAULT_AUTH = {
@@ -1773,37 +1761,71 @@
       credentialHash: simpleSaltedHash("admin", "admin123")
     };
 
+    function safeClone(obj) {
+      try {
+        return JSON.parse(JSON.stringify(obj));
+      } catch (e) {
+        return obj;
+      }
+    }
+
     function loadJSON(key, fallback) {
       try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return structuredClone(fallback);
+        const raw = window.localStorage.getItem(key);
+        if (!raw) return safeClone(fallback);
         return JSON.parse(raw);
       } catch (e) {
-        return structuredClone(fallback);
+        return safeClone(fallback);
       }
     }
 
     function saveJSON(key, value) {
-      localStorage.setItem(key, JSON.stringify(value));
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        console.warn("Storage write failed:", e);
+      }
     }
 
-    let appConfig = Object.assign({}, structuredClone(DEFAULT_CONFIG), loadJSON(STORAGE_KEYS.CONFIG, {}));
-    appConfig.razorpay = Object.assign({}, structuredClone(DEFAULT_CONFIG.razorpay), (loadJSON(STORAGE_KEYS.CONFIG, {}).razorpay || {}));
+    function setSessionItem(key, val) {
+      try {
+        window.sessionStorage.setItem(key, val);
+      } catch (e) {}
+    }
+
+    function removeSessionItem(key) {
+      try {
+        window.sessionStorage.removeItem(key);
+      } catch (e) {}
+    }
+
+    function getSessionItem(key) {
+      try {
+        return window.sessionStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    let appConfig = Object.assign({}, safeClone(DEFAULT_CONFIG), loadJSON(STORAGE_KEYS.CONFIG, {}));
+    appConfig.razorpay = Object.assign({}, safeClone(DEFAULT_CONFIG.razorpay), (loadJSON(STORAGE_KEYS.CONFIG, {}).razorpay || {}));
 
     let applications = loadJSON(STORAGE_KEYS.APPS, []);
-    let tickets = loadJSON(STORAGE_KEYS.TICKETS, []);
-    let auditLogs = loadJSON(STORAGE_KEYS.LOGS, []);
-    let adminAuth = Object.assign({}, structuredClone(DEFAULT_AUTH), loadJSON(STORAGE_KEYS.AUTH, {}));
+    if (!Array.isArray(applications)) applications = [];
 
-    if (!localStorage.getItem(STORAGE_KEYS.AUTH)) {
-      saveJSON(STORAGE_KEYS.AUTH, adminAuth);
-    }
+    let tickets = loadJSON(STORAGE_KEYS.TICKETS, []);
+    if (!Array.isArray(tickets)) tickets = [];
+
+    let auditLogs = loadJSON(STORAGE_KEYS.LOGS, []);
+    if (!Array.isArray(auditLogs)) auditLogs = [];
+
+    let adminAuth = Object.assign({}, safeClone(DEFAULT_AUTH), loadJSON(STORAGE_KEYS.AUTH, {}));
 
     let stagedFiles = [];
     let currentUserTab = "status";
     let currentAdminTab = "overview";
-    let isAdminLoggedIn = sessionStorage.getItem(STORAGE_KEYS.SESSION) === "authenticated";
-    let activeAdminUserId = sessionStorage.getItem("ektab_itr_admin_uid") || adminAuth.adminId;
+    let isAdminLoggedIn = getSessionItem(STORAGE_KEYS.SESSION) === "authenticated";
+    let activeAdminUserId = getSessionItem("ektab_itr_admin_uid") || adminAuth.adminId;
 
     /* IndexedDB for Binary Document Storage */
     const DB_NAME = "EktabComputerItrDocsDB";
@@ -1815,7 +1837,7 @@
           reject(new Error("IndexedDB unavailable"));
           return;
         }
-        const req = indexedDB.open(DB_NAME, 1);
+        const req = window.indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = () => {
           const db = req.result;
           if (!db.objectStoreNames.contains(DB_STORE)) {
@@ -1855,8 +1877,9 @@
       }
     }
 
-    function showToast(msg, isError = false) {
+    function showToast(msg, isError) {
       const el = document.getElementById("toast");
+      if (!el) return;
       el.textContent = msg;
       el.style.background = isError ? "#991b1b" : "#0f172a";
       el.classList.add("show");
@@ -1885,7 +1908,18 @@
         .replace(/'/g, "&#39;");
     }
 
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove("open");
+    }
+
     function applyConfigToUI() {
+      const portalFullName = (appConfig.brandName + " " + appConfig.brandSuffix).trim();
       document.getElementById("brandNameDisplay").textContent = appConfig.brandName;
       document.getElementById("centerTagDisplay").textContent = appConfig.centerTag;
       document.getElementById("centerSubDisplay").textContent = appConfig.centerSub;
@@ -1894,13 +1928,13 @@
       document.getElementById("bannerValidityDisplay").textContent = appConfig.bannerValidity;
       document.getElementById("heroHeadingDisplay").textContent = appConfig.heroHeading;
       document.getElementById("heroSubDisplay").textContent = appConfig.heroSub;
-      document.getElementById("termsBrandName").textContent = `${appConfig.brandName} ${appConfig.brandSuffix}`.trim();
-      document.getElementById("feePortalName").textContent = `${appConfig.brandName} ${appConfig.brandSuffix}`.trim();
-      document.getElementById("footerBrand").textContent = `${appConfig.brandName} ${appConfig.brandSuffix}`.trim();
+      document.getElementById("termsBrandName").textContent = portalFullName;
+      document.getElementById("feePortalName").textContent = portalFullName;
+      document.getElementById("footerBrand").textContent = portalFullName;
       document.getElementById("footerHelpline").textContent = appConfig.helpline ? appConfig.helpline : "Not Configured";
       document.getElementById("footerAppCount").textContent = String(applications.length);
       document.getElementById("footerYear").textContent = String(new Date().getFullYear());
-      document.title = `${appConfig.brandName} ${appConfig.brandSuffix} — ${appConfig.heroHeading}`;
+      document.title = portalFullName + " — " + appConfig.heroHeading;
 
       const fyType = document.querySelector('input[name="taxYearType"]:checked')?.value || "current";
       document.getElementById("incomeYearSubtitle").textContent =
@@ -1959,48 +1993,53 @@
       document.getElementById("feeNetPayable").textContent = String(Math.round(f.netPayable));
       document.getElementById("submitBtn").textContent =
         appConfig.razorpay.enabled && !appConfig.razorpay.allowPayLater
-          ? `PAY ₹${Math.round(f.payableForGateway)} & SUBMIT`
+          ? "PAY ₹" + Math.round(f.payableForGateway) + " & SUBMIT"
           : "SUBMIT ITR APPLICATION";
     }
 
     /* Dynamic Bank Account Rows */
-    function addBankRow(data = {}) {
+    function addBankRow(data) {
+      data = data || {};
       const container = document.getElementById("bankAccountsContainer");
       const idx = container.children.length + 1;
       const row = document.createElement("div");
       row.className = "bank-row-wrap";
-      row.innerHTML = `
-        <div class="bank-fields-grid">
-          <div class="field-group">
-            <label class="field-label-row">IFSC code <span class="req">*</span> <span class="help-dot" title="11-character bank IFSC">?</span></label>
-            <input type="text" class="form-control bank-ifsc" maxlength="11" placeholder="11-char IFSC code" style="text-transform:uppercase;" value="${escapeHtml(data.ifsc || "")}" />
-          </div>
-          <div class="field-group">
-            <label class="field-label-row">Bank Account No <span class="req">*</span> <span class="help-dot" title="Bank account number">?</span></label>
-            <input type="text" class="form-control bank-acc" placeholder="Enter account number" value="${escapeHtml(data.accountNo || "")}" />
-          </div>
-          <div class="field-group">
-            <label class="field-label-row">Account Type <span class="req">*</span></label>
-            <select class="form-select bank-type">
-              <option value="" ${!data.accountType ? "selected" : ""}>Select Type</option>
-              <option value="Savings" ${data.accountType === "Savings" ? "selected" : ""}>Savings Account</option>
-              <option value="Current" ${data.accountType === "Current" ? "selected" : ""}>Current Account</option>
-              <option value="Cash Credit" ${data.accountType === "Cash Credit" ? "selected" : ""}>Cash Credit Account</option>
-              <option value="Overdraft" ${data.accountType === "Overdraft" ? "selected" : ""}>Overdraft Account</option>
-              <option value="NRE" ${data.accountType === "NRE" ? "selected" : ""}>NRE Account</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label class="field-label-row">&nbsp;</label>
-            <label class="radio-label" style="padding-top:4px;">
-              <input type="radio" name="mainBankAccount" class="bank-main" ${idx === 1 || data.isMain ? "checked" : ""} />
-              <span>Main Bank Account</span>
-              <span class="help-dot" title="Primary account for income tax refund">?</span>
-            </label>
-          </div>
-        </div>
-        ${idx > 1 ? `<button type="button" class="btn-remove-row" onclick="this.parentElement.remove()">Remove</button>` : ""}
-      `;
+      row.innerHTML =
+        '<div class="bank-fields-grid">' +
+          '<div class="field-group">' +
+            '<label class="field-label-row">IFSC code <span class="req">*</span> <span class="help-dot" title="11-character bank IFSC">?</span></label>' +
+            '<input type="text" class="form-control bank-ifsc" maxlength="11" placeholder="11-char IFSC code" style="text-transform:uppercase;" value="' + escapeHtml(data.ifsc || "") + '" />' +
+          '</div>' +
+          '<div class="field-group">' +
+            '<label class="field-label-row">Bank Account No <span class="req">*</span> <span class="help-dot" title="Bank account number">?</span></label>' +
+            '<input type="text" class="form-control bank-acc" placeholder="Enter account number" value="' + escapeHtml(data.accountNo || "") + '" />' +
+          '</div>' +
+          '<div class="field-group">' +
+            '<label class="field-label-row">Account Type <span class="req">*</span></label>' +
+            '<select class="form-select bank-type">' +
+              '<option value="" ' + (!data.accountType ? "selected" : "") + '>Select Type</option>' +
+              '<option value="Savings" ' + (data.accountType === "Savings" ? "selected" : "") + '>Savings Account</option>' +
+              '<option value="Current" ' + (data.accountType === "Current" ? "selected" : "") + '>Current Account</option>' +
+              '<option value="Cash Credit" ' + (data.accountType === "Cash Credit" ? "selected" : "") + '>Cash Credit Account</option>' +
+              '<option value="Overdraft" ' + (data.accountType === "Overdraft" ? "selected" : "") + '>Overdraft Account</option>' +
+              '<option value="NRE" ' + (data.accountType === "NRE" ? "selected" : "") + '>NRE Account</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="field-group">' +
+            '<label class="field-label-row">&nbsp;</label>' +
+            '<label class="radio-label" style="padding-top:4px;">' +
+              '<input type="radio" name="mainBankAccount" class="bank-main" ' + ((idx === 1 || data.isMain) ? "checked" : "") + ' />' +
+              '<span>Main Bank Account</span>' +
+              '<span class="help-dot" title="Primary account for income tax refund">?</span>' +
+            '</label>' +
+          '</div>' +
+        '</div>' +
+        (idx > 1 ? '<button type="button" class="btn-remove-row">Remove</button>' : '');
+
+      if (idx > 1) {
+        const remBtn = row.querySelector(".btn-remove-row");
+        if (remBtn) remBtn.addEventListener("click", () => row.remove());
+      }
       container.appendChild(row);
     }
 
@@ -2019,7 +2058,7 @@
       const files = Array.from(event.target.files || []);
       for (const file of files) {
         if (file.size > 5 * 1024 * 1024) {
-          showToast(`"${file.name}" exceeds the 5 MB limit.`, true);
+          showToast('"' + file.name + '" exceeds the 5 MB limit.', true);
           continue;
         }
         stagedFiles.push({
@@ -2054,17 +2093,17 @@
       }
       container.innerHTML = stagedFiles
         .map(
-          (d) => `
-          <div class="doc-item">
-            <div>
-              <strong>${escapeHtml(d.name)}</strong>
-              <span style="color:#6b7280;">(${(d.size / 1024).toFixed(1)} KB)</span>
-            </div>
-            <button type="button" class="btn-sm danger" onclick="removeStagedDoc('${d.id}')">Remove</button>
-          </div>
-        `
+          (d) =>
+            '<div class="doc-item">' +
+              '<div><strong>' + escapeHtml(d.name) + '</strong> <span style="color:#6b7280;">(' + (d.size / 1024).toFixed(1) + ' KB)</span></div>' +
+              '<button type="button" class="btn-sm danger" data-remove-doc="' + escapeHtml(d.id) + '">Remove</button>' +
+            '</div>'
         )
         .join("");
+
+      container.querySelectorAll("[data-remove-doc]").forEach((btn) => {
+        btn.addEventListener("click", () => removeStagedDoc(btn.getAttribute("data-remove-doc")));
+      });
     }
 
     async function persistStagedDocuments(appId) {
@@ -2183,7 +2222,7 @@
         fatherName,
         firstName,
         lastName,
-        fullName: `${firstName} ${lastName}`.trim(),
+        fullName: (firstName + " " + lastName).trim(),
         userType: fees.userType,
         itPasswordProvided: Boolean(document.getElementById("itPasswordInput").value),
         mobile,
@@ -2242,7 +2281,7 @@
       recordAudit(
         payload.email,
         "ITR Application Submitted",
-        `${appId} (${payload.pan}) — Payment: ${paymentInfo.status} (${paymentInfo.paymentId || "N/A"})`
+        appId + " (" + payload.pan + ") — Payment: " + paymentInfo.status + " (" + (paymentInfo.paymentId || "N/A") + ")"
       );
 
       if (appConfig.webhookUrl) {
@@ -2264,12 +2303,13 @@
       renderStagedDocuments();
       applyConfigToUI();
 
-      showToast(`Application ${appId} saved (${paymentInfo.status}).`);
+      showToast("Application " + appId + " saved (" + paymentInfo.status + ").");
       openUserDashboard("status");
     }
 
     function launchRazorpayCheckout(payload, appDraftRefId) {
       const rzp = appConfig.razorpay;
+      const portalFullName = (appConfig.brandName + " " + appConfig.brandSuffix).trim();
       if (!rzp.keyId || !rzp.keyId.trim()) {
         showToast("Razorpay Key ID is not configured in Admin Panel > Razorpay Gateway.", true);
         return;
@@ -2285,8 +2325,8 @@
         key: rzp.keyId.trim(),
         amount: amountInPaise,
         currency: "INR",
-        name: rzp.merchantName || `${appConfig.brandName} ${appConfig.brandSuffix}`.trim(),
-        description: `${rzp.description || "ITR Filing Fee"} (${payload.pan})`,
+        name: rzp.merchantName || portalFullName,
+        description: (rzp.description || "ITR Filing Fee") + " (" + payload.pan + ")",
         prefill: {
           name: payload.fullName,
           email: payload.email,
@@ -2295,7 +2335,7 @@
         notes: {
           pan: payload.pan,
           financial_year: payload.financialYear,
-          portal: `${appConfig.brandName} ${appConfig.brandSuffix}`.trim(),
+          portal: portalFullName,
           ref_id: appDraftRefId
         },
         theme: {
@@ -2347,48 +2387,10 @@
 
       const rzpInstance = new window.Razorpay(options);
       rzpInstance.on("payment.failed", function (resp) {
-        showToast(`Payment failed: ${resp?.error?.description || "Transaction declined"}`, true);
+        showToast("Payment failed: " + (resp?.error?.description || "Transaction declined"), true);
       });
       rzpInstance.open();
     }
-
-    document.getElementById("itrForm").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const payload = validateItrForm();
-      if (!payload) return;
-
-      const draftRef = "DRAFT-" + Date.now().toString(36).toUpperCase();
-
-      if (appConfig.razorpay.enabled) {
-        if (!appConfig.razorpay.keyId || !appConfig.razorpay.keyId.trim()) {
-          if (appConfig.razorpay.allowPayLater) {
-            await finalizeApplication(payload, {
-              gateway: "Razorpay",
-              mode: appConfig.razorpay.mode,
-              paid: false,
-              status: "Unpaid (Key Pending)",
-              amount: payload.fees.payableForGateway,
-              paymentId: "",
-              paidAt: ""
-            });
-            return;
-          }
-          showToast("Configure Razorpay Key ID in Admin Panel > Razorpay Gateway before accepting payments.", true);
-          return;
-        }
-        launchRazorpayCheckout(payload, draftRef);
-      } else {
-        await finalizeApplication(payload, {
-          gateway: "Direct / Offline",
-          mode: "disabled",
-          paid: false,
-          status: "Pending Settlement",
-          amount: payload.fees.payableForGateway,
-          paymentId: "",
-          paidAt: ""
-        });
-      }
-    });
 
     /* Receipt Printing */
     function printApplicationReceipt(appId) {
@@ -2399,217 +2401,173 @@
         showToast("Popup blocked. Allow popups to print receipt.", true);
         return;
       }
-      win.document.write(`
-        <!DOCTYPE html>
-        <html>
-        <head>
-          <title>Receipt - ${escapeHtml(app.id)}</title>
-          <style>
-            body { font-family: Arial, sans-serif; padding: 28px; color: #111827; }
-            h2 { margin-bottom: 4px; color: #0f766e; }
-            table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
-            td, th { border: 1px solid #d1d5db; padding: 8px 10px; text-align: left; }
-            th { background: #f3f4f6; }
-          </style>
-        </head>
-        <body>
-          <h2>${escapeHtml(appConfig.brandName)} ${escapeHtml(appConfig.brandSuffix)} — ITR Filing Acknowledgement</h2>
-          <p><strong>Application ID:</strong> ${escapeHtml(app.id)} | <strong>Date:</strong> ${escapeHtml(app.submittedAt)}</p>
-          <table>
-            <tr><th>Client Name</th><td>${escapeHtml(app.client.fullName)}</td><th>PAN</th><td>${escapeHtml(app.client.pan)}</td></tr>
-            <tr><th>Mobile</th><td>${escapeHtml(app.client.mobile)}</td><th>Email</th><td>${escapeHtml(app.client.email)}</td></tr>
-            <tr><th>Assessment / Tax Year</th><td>${escapeHtml(app.financialYear)}</td><th>Filing Status</th><td>${escapeHtml(app.status)}</td></tr>
-            <tr><th>Payment Status</th><td>${escapeHtml(app.payment.status)}</td><th>Razorpay Payment ID</th><td>${escapeHtml(app.payment.paymentId || "N/A")}</td></tr>
-            <tr><th>Amount Charged</th><td>₹${escapeHtml(app.payment.amount)}</td><th>User Category</th><td>${escapeHtml(app.client.userType)}</td></tr>
-          </table>
-          <script>window.onload = function(){ window.print(); };<\/script>
-        </body>
-        </html>
-      `);
+      win.document.write(
+        "<!DOCTYPE html><html><head><title>Receipt - " +
+          escapeHtml(app.id) +
+          "</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#111827;}h2{margin-bottom:4px;color:#0f766e;}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px;}td,th{border:1px solid #d1d5db;padding:8px 10px;text-align:left;}th{background:#f3f4f6;}</style></head><body>" +
+          "<h2>" + escapeHtml(appConfig.brandName) + " " + escapeHtml(appConfig.brandSuffix) + " — ITR Filing Acknowledgement</h2>" +
+          "<p><strong>Application ID:</strong> " + escapeHtml(app.id) + " | <strong>Date:</strong> " + escapeHtml(app.submittedAt) + "</p>" +
+          "<table>" +
+          "<tr><th>Client Name</th><td>" + escapeHtml(app.client.fullName) + "</td><th>PAN</th><td>" + escapeHtml(app.client.pan) + "</td></tr>" +
+          "<tr><th>Mobile</th><td>" + escapeHtml(app.client.mobile) + "</td><th>Email</th><td>" + escapeHtml(app.client.email) + "</td></tr>" +
+          "<tr><th>Assessment / Tax Year</th><td>" + escapeHtml(app.financialYear) + "</td><th>Filing Status</th><td>" + escapeHtml(app.status) + "</td></tr>" +
+          "<tr><th>Payment Status</th><td>" + escapeHtml(app.payment.status) + "</td><th>Razorpay Payment ID</th><td>" + escapeHtml(app.payment.paymentId || "N/A") + "</td></tr>" +
+          "<tr><th>Amount Charged</th><td>₹" + escapeHtml(app.payment.amount) + "</td><th>User Category</th><td>" + escapeHtml(app.client.userType) + "</td></tr>" +
+          "</table><script>window.onload=function(){window.print();};</" + "script></body></html>"
+      );
       win.document.close();
     }
 
-    /* Modals & User Dashboard */
-    function openUserDashboard(tab = "status") {
-      currentUserTab = tab;
-      document.getElementById("userDashboardModal").classList.add("open");
-      switchUserTab(tab);
+    /* User Dashboard */
+    function openUserDashboard(tab) {
+      currentUserTab = tab || "status";
+      openModal("userDashboardModal");
+      switchUserTab(currentUserTab);
     }
 
     function switchUserTab(tab) {
       currentUserTab = tab;
-      document.querySelectorAll("#userDashboardModal .tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.utab === tab);
+      document.querySelectorAll("#userDashTabs .tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-utab") === tab);
       });
       renderUserTabContent();
     }
 
     function renderUserTabContent() {
       const container = document.getElementById("userTabContent");
+      if (!container) return;
+
       if (currentUserTab === "status") {
         if (!applications.length) {
-          container.innerHTML = `<div class="info-box">No ITR applications submitted yet. Complete and submit the ITR form on the main page to track status and download receipts here.</div>`;
+          container.innerHTML = '<div class="info-box">No ITR applications submitted yet. Complete and submit the ITR form on the main page to track status and download receipts here.</div>';
           return;
         }
-        container.innerHTML = `
-          <div style="margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;">
-            <input id="userSearchInput" type="text" class="form-control" style="max-width:320px;" placeholder="Filter by Application ID, PAN, or Name..." oninput="renderUserTabContent()" />
-          </div>
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>App ID</th>
-                  <th>Client &amp; PAN</th>
-                  <th>Tax Year</th>
-                  <th>Payment</th>
-                  <th>Status</th>
-                  <th>Receipt</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${applications
-                  .filter((a) => {
-                    const q = (document.getElementById("userSearchInput")?.value || "").trim().toLowerCase();
-                    if (!q) return true;
-                    return (
-                      a.id.toLowerCase().includes(q) ||
-                      a.client.pan.toLowerCase().includes(q) ||
-                      a.client.fullName.toLowerCase().includes(q)
-                    );
-                  })
-                  .map((a) => {
-                    const pillClass = a.payment.paid ? "" : "unpaid";
-                    return `
-                      <tr>
-                        <td><strong>${escapeHtml(a.id)}</strong><br><small style="color:#6b7280;">${escapeHtml(a.submittedAt)}</small></td>
-                        <td>${escapeHtml(a.client.fullName)}<br><small>PAN: <strong>${escapeHtml(a.client.pan)}</strong></small></td>
-                        <td>${escapeHtml(a.financialYear)}</td>
-                        <td>
-                          <span class="status-pill ${pillClass}">${escapeHtml(a.payment.status)}</span><br>
-                          <small>₹${escapeHtml(a.payment.amount)} ${a.payment.paymentId ? `(${escapeHtml(a.payment.paymentId)})` : ""}</small>
-                        </td>
-                        <td><span class="status-pill">${escapeHtml(a.status)}</span></td>
-                        <td><button type="button" class="btn-sm" onclick="printApplicationReceipt('${a.id}')">Print Receipt</button></td>
-                      </tr>
-                    `;
-                  })
-                  .join("")}
-              </tbody>
-            </table>
-          </div>
-        `;
+        const prevQuery = document.getElementById("userSearchInput")?.value || "";
+        container.innerHTML =
+          '<div style="margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;">' +
+            '<input id="userSearchInput" type="text" class="form-control" style="max-width:320px;" placeholder="Filter by Application ID, PAN, or Name..." value="' + escapeHtml(prevQuery) + '" />' +
+          '</div>' +
+          '<div class="data-table-wrap"><table class="data-table"><thead><tr>' +
+            '<th>App ID</th><th>Client &amp; PAN</th><th>Tax Year</th><th>Payment</th><th>Status</th><th>Receipt</th>' +
+          '</tr></thead><tbody>' +
+          applications
+            .filter((a) => {
+              const q = prevQuery.trim().toLowerCase();
+              if (!q) return true;
+              return (
+                a.id.toLowerCase().includes(q) ||
+                a.client.pan.toLowerCase().includes(q) ||
+                a.client.fullName.toLowerCase().includes(q)
+              );
+            })
+            .map((a) => {
+              const pillClass = a.payment && a.payment.paid ? "" : "unpaid";
+              return (
+                "<tr>" +
+                  "<td><strong>" + escapeHtml(a.id) + "</strong><br><small style="color:#6b7280;">" + escapeHtml(a.submittedAt) + "</small></td>" +
+                  "<td>" + escapeHtml(a.client.fullName) + "<br><small>PAN: <strong>" + escapeHtml(a.client.pan) + "</strong></small></td>" +
+                  "<td>" + escapeHtml(a.financialYear) + "</td>" +
+                  "<td><span class="status-pill " + pillClass + "">" + escapeHtml(a.payment.status) + "</span><br><small>₹" + escapeHtml(a.payment.amount) + (a.payment.paymentId ? " (" + escapeHtml(a.payment.paymentId) + ")" : "") + "</small></td>" +
+                  "<td><span class="status-pill">" + escapeHtml(a.status) + "</span></td>" +
+                  "<td><button type="button" class="btn-sm" data-print-app="" + escapeHtml(a.id) + "">Print Receipt</button></td>" +
+                "</tr>"
+              );
+            })
+            .join("") +
+          "</tbody></table></div>";
+
+        const searchEl = document.getElementById("userSearchInput");
+        if (searchEl) {
+          searchEl.addEventListener("input", () => renderUserTabContent());
+        }
+        container.querySelectorAll("[data-print-app]").forEach((btn) => {
+          btn.addEventListener("click", () => printApplicationReceipt(btn.getAttribute("data-print-app")));
+        });
       } else if (currentUserTab === "docs") {
         const allDocs = applications.flatMap((a) =>
-          (a.documents || []).map((d) => ({ ...d, appId: a.id, pan: a.client.pan, clientName: a.client.fullName }))
+          (a.documents || []).map((d) => Object.assign({}, d, { appId: a.id, pan: a.client.pan, clientName: a.client.fullName }))
         );
         if (!allDocs.length) {
-          container.innerHTML = `<div class="info-box">No uploaded documents found in current records.</div>`;
+          container.innerHTML = '<div class="info-box">No uploaded documents found in current records.</div>';
           return;
         }
-        container.innerHTML = `
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr><th>File Name</th><th>Application</th><th>Client</th><th>Size</th><th>Action</th></tr>
-              </thead>
-              <tbody>
-                ${allDocs
-                  .map(
-                    (d) => `
-                  <tr>
-                    <td><strong>${escapeHtml(d.name)}</strong></td>
-                    <td>${escapeHtml(d.appId)}</td>
-                    <td>${escapeHtml(d.clientName)} (${escapeHtml(d.pan)})</td>
-                    <td>${(Number(d.size || 0) / 1024).toFixed(1)} KB</td>
-                    <td><button type="button" class="btn-sm primary" onclick="downloadStoredDocument('${d.id}', '${escapeHtml(d.name)}')">Download</button></td>
-                  </tr>
-                `
-                  )
-                  .join("")}
-              </tbody>
-            </table>
-          </div>
-        `;
+        container.innerHTML =
+          '<div class="data-table-wrap"><table class="data-table"><thead><tr>' +
+            '<th>File Name</th><th>Application</th><th>Client</th><th>Size</th><th>Action</th>' +
+          '</tr></thead><tbody>' +
+          allDocs
+            .map(
+              (d) =>
+                "<tr>" +
+                  "<td><strong>" + escapeHtml(d.name) + "</strong></td>" +
+                  "<td>" + escapeHtml(d.appId) + "</td>" +
+                  "<td>" + escapeHtml(d.clientName) + " (" + escapeHtml(d.pan) + ")</td>" +
+                  "<td>" + (Number(d.size || 0) / 1024).toFixed(1) + " KB</td>" +
+                  "<td><button type="button" class="btn-sm primary" data-dl-doc="" + escapeHtml(d.id) + "" data-dl-name="" + escapeHtml(d.name) + "">Download</button></td>" +
+                "</tr>"
+            )
+            .join("") +
+          "</tbody></table></div>";
+
+        container.querySelectorAll("[data-dl-doc]").forEach((btn) => {
+          btn.addEventListener("click", () =>
+            downloadStoredDocument(btn.getAttribute("data-dl-doc"), btn.getAttribute("data-dl-name"))
+          );
+        });
       } else if (currentUserTab === "tickets") {
         if (!tickets.length) {
-          container.innerHTML = `<div class="info-box">No support tickets raised yet. Click "Raise Ticket" in the top bar to open a support ticket.</div>`;
+          container.innerHTML = '<div class="info-box">No support tickets raised yet. Click "Raise Ticket" in the top bar to open a support ticket.</div>';
           return;
         }
-        container.innerHTML = `
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Ticket ID</th><th>Topic</th><th>Message</th><th>Status</th></tr></thead>
-              <tbody>
-                ${tickets
-                  .map(
-                    (t) => `
-                  <tr>
-                    <td><strong>${escapeHtml(t.id)}</strong><br><small>${escapeHtml(t.createdAt)}</small></td>
-                    <td>${escapeHtml(t.subject)}</td>
-                    <td>${escapeHtml(t.message)}</td>
-                    <td><span class="status-pill ${t.status === "Open" ? "pending" : ""}">${escapeHtml(t.status)}</span></td>
-                  </tr>
-                `
-                  )
-                  .join("")}
-              </tbody>
-            </table>
-          </div>
-        `;
+        container.innerHTML =
+          '<div class="data-table-wrap"><table class="data-table"><thead><tr>' +
+            '<th>Ticket ID</th><th>Topic</th><th>Message</th><th>Status</th>' +
+          '</tr></thead><tbody>' +
+          tickets
+            .map(
+              (t) =>
+                "<tr>" +
+                  "<td><strong>" + escapeHtml(t.id) + "</strong><br><small>" + escapeHtml(t.createdAt) + "</small></td>" +
+                  "<td>" + escapeHtml(t.subject) + "</td>" +
+                  "<td>" + escapeHtml(t.message) + "</td>" +
+                  "<td><span class="status-pill " + (t.status === "Open" ? "pending" : "") + "">" + escapeHtml(t.status) + "</span></td>" +
+                "</tr>"
+            )
+            .join("") +
+          "</tbody></table></div>";
       }
     }
 
     function openTicketModal() {
-      document.getElementById("ticketModal").classList.add("open");
-    }
-
-    function submitSupportTicket(e) {
-      e.preventDefault();
-      const ticket = {
-        id: "TKT-" + Date.now().toString(36).toUpperCase(),
-        createdAt: new Date().toLocaleString("en-IN"),
-        name: document.getElementById("ticketName").value.trim(),
-        contact: document.getElementById("ticketContact").value.trim(),
-        subject: document.getElementById("ticketSubject").value,
-        message: document.getElementById("ticketMessage").value.trim(),
-        status: "Open"
-      };
-      tickets.unshift(ticket);
-      saveJSON(STORAGE_KEYS.TICKETS, tickets);
-      recordAudit(ticket.contact, "Support Ticket Created", `${ticket.id} — ${ticket.subject}`);
-      document.getElementById("ticketForm").reset();
-      closeModal("ticketModal");
-      showToast(`Ticket ${ticket.id} submitted.`);
+      openModal("ticketModal");
     }
 
     function openInfoModal(type) {
       const titleEl = document.getElementById("infoModalTitle");
       const bodyEl = document.getElementById("infoModalBody");
-      const portalTitle = `${appConfig.brandName} ${appConfig.brandSuffix}`.trim();
+      const portalTitle = (appConfig.brandName + " " + appConfig.brandSuffix).trim();
 
       if (type === "tax-services") {
-        titleEl.textContent = `${portalTitle} — Tax Filing Services`;
-        bodyEl.innerHTML = `<p>Submit Income Tax Return details for Current Year or Back Year (ITR-U), attach supporting documents, complete payment via Razorpay, and track filing status inside the portal.</p>`;
+        titleEl.textContent = portalTitle + " — Tax Filing Services";
+        bodyEl.innerHTML = "<p>Submit Income Tax Return details for Current Year or Back Year (ITR-U), attach supporting documents, complete payment via Razorpay, and track filing status inside the portal.</p>";
       } else if (type === "fee-pass") {
-        titleEl.textContent = `${portalTitle} — Fee & Margin Structure`;
-        bodyEl.innerHTML = `
-          <p><strong>Current Year Plan Base:</strong> ₹${Number(appConfig.currentYearPrice).toFixed(2)} + ${appConfig.gstRate}% GST</p>
-          <p style="margin-top:6px;"><strong>Back Year (ITR-U) Plan Base:</strong> ₹${Number(appConfig.backYearPrice).toFixed(2)} + ${appConfig.gstRate}% GST</p>
-          <p style="margin-top:6px;"><strong>Partner Margin:</strong> ₹${appConfig.partnerDiscountCurrent} (Current) / ₹${appConfig.partnerDiscountBack} (Back Year)</p>
-        `;
+        titleEl.textContent = portalTitle + " — Fee & Margin Structure";
+        bodyEl.innerHTML =
+          "<p><strong>Current Year Plan Base:</strong> ₹" + Number(appConfig.currentYearPrice).toFixed(2) + " + " + appConfig.gstRate + "% GST</p>" +
+          "<p style="margin-top:6px;"><strong>Back Year (ITR-U) Plan Base:</strong> ₹" + Number(appConfig.backYearPrice).toFixed(2) + " + " + appConfig.gstRate + "% GST</p>" +
+          "<p style="margin-top:6px;"><strong>Partner Margin:</strong> ₹" + appConfig.partnerDiscountCurrent + " (Current) / ₹" + appConfig.partnerDiscountBack + " (Back Year)</p>";
       } else if (type === "language") {
         titleEl.textContent = "Language — English";
-        bodyEl.innerHTML = `<p>Portal interface is currently set to <strong>English</strong>.</p>`;
+        bodyEl.innerHTML = "<p>Portal interface is currently set to <strong>English</strong>.</p>";
       } else if (type === "terms") {
-        titleEl.textContent = `${portalTitle} — Terms & Conditions`;
-        bodyEl.innerHTML = `<p>Applicants/partners confirm that PAN, Aadhaar, bank account, and income declarations submitted are accurate and authorized for ITR preparation and filing.</p>`;
+        titleEl.textContent = portalTitle + " — Terms & Conditions";
+        bodyEl.innerHTML = "<p>Applicants/partners confirm that PAN, Aadhaar, bank account, and income declarations submitted are accurate and authorized for ITR preparation and filing.</p>";
       } else {
-        titleEl.textContent = `${portalTitle} — Privacy Policy`;
-        bodyEl.innerHTML = `<p>Form entries, payment references, and uploaded files are handled strictly for ITR preparation and support operations. Ensure your deployment uses HTTPS and a secured backend endpoint if transmitting data beyond this browser.</p>`;
+        titleEl.textContent = portalTitle + " — Privacy Policy";
+        bodyEl.innerHTML = "<p>Form entries, payment references, and uploaded files are handled strictly for ITR preparation and support operations. Ensure your deployment uses HTTPS and a secured backend endpoint if transmitting data beyond this browser.</p>";
       }
 
-      document.getElementById("infoModal").classList.add("open");
+      openModal("infoModal");
     }
 
     /* Admin Authentication (Both Admin ID and Admin Password Required) */
@@ -2620,42 +2578,17 @@
       }
       document.getElementById("adminLoginIdInput").value = "";
       document.getElementById("adminPasswordInput").value = "";
-      document.getElementById("adminLoginModal").classList.add("open");
-      setTimeout(() => document.getElementById("adminLoginIdInput").focus(), 50);
-    }
-
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      const enteredId = document.getElementById("adminLoginIdInput").value.trim().toLowerCase();
-      const enteredPass = document.getElementById("adminPasswordInput").value;
-
-      if (!enteredId || !enteredPass) {
-        showToast("Both Admin ID and Admin Password are required.", true);
-        return;
-      }
-
-      const expectedId = String(adminAuth.adminId || "").trim().toLowerCase();
-      const computedHash = simpleSaltedHash(enteredId, enteredPass);
-
-      if (enteredId === expectedId && computedHash === adminAuth.credentialHash) {
-        isAdminLoggedIn = true;
-        activeAdminUserId = adminAuth.adminId;
-        sessionStorage.setItem(STORAGE_KEYS.SESSION, "authenticated");
-        sessionStorage.setItem("ektab_itr_admin_uid", activeAdminUserId);
-        recordAudit(activeAdminUserId, "Admin Login", "Authenticated with Admin ID and Password");
-        closeModal("adminLoginModal");
-        openAdminDashboard();
-        showToast(`Signed in as Admin ID: ${activeAdminUserId}`);
-      } else {
-        recordAudit(enteredId || "unknown", "Failed Admin Login", "Invalid Admin ID or Password");
-        showToast("Invalid Admin ID or Admin Password.", true);
-      }
+      openModal("adminLoginModal");
+      setTimeout(() => {
+        const idInp = document.getElementById("adminLoginIdInput");
+        if (idInp) idInp.focus();
+      }, 50);
     }
 
     function logoutAdmin() {
       isAdminLoggedIn = false;
-      sessionStorage.removeItem(STORAGE_KEYS.SESSION);
-      sessionStorage.removeItem("ektab_itr_admin_uid");
+      removeSessionItem(STORAGE_KEYS.SESSION);
+      removeSessionItem("ektab_itr_admin_uid");
       closeModal("adminDashboardModal");
       showToast("Logged out of Admin Panel.");
     }
@@ -2665,307 +2598,186 @@
         openAdminGate();
         return;
       }
-      document.getElementById("adminSessionInfo").textContent = `Logged in Admin ID: ${activeAdminUserId}`;
-      document.getElementById("adminDashboardModal").classList.add("open");
+      document.getElementById("adminSessionInfo").textContent = "Logged in Admin ID: " + activeAdminUserId;
+      openModal("adminDashboardModal");
       switchAdminTab(currentAdminTab);
     }
 
     function switchAdminTab(tab) {
       currentAdminTab = tab;
-      document.querySelectorAll("#adminDashboardModal .tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.atab === tab);
+      document.querySelectorAll("#adminDashTabs .tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-atab") === tab);
       });
       renderAdminTabContent();
     }
 
     function renderAdminTabContent() {
       const container = document.getElementById("adminTabContent");
+      if (!container) return;
 
       if (currentAdminTab === "overview") {
         const paidApps = applications.filter((a) => a.payment && a.payment.paid);
         const totalCollected = paidApps.reduce((sum, a) => sum + (Number(a.payment.amount) || 0), 0);
         const openTickets = tickets.filter((t) => t.status === "Open").length;
 
-        container.innerHTML = `
-          <div class="kpi-grid">
-            <div class="kpi-card"><small>Total ITR Applications</small><div class="kpi-val">${applications.length}</div></div>
-            <div class="kpi-card"><small>Paid Checkouts</small><div class="kpi-val">${paidApps.length}</div></div>
-            <div class="kpi-card"><small>Recorded Collections</small><div class="kpi-val">₹${totalCollected.toFixed(0)}</div></div>
-            <div class="kpi-card"><small>Open Tickets</small><div class="kpi-val">${openTickets}</div></div>
-          </div>
-          <h4 style="margin-bottom:8px;">Recent Activity Log</h4>
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead>
-              <tbody>
-                ${
-                  auditLogs.length
-                    ? auditLogs
-                        .slice(0, 15)
-                        .map(
-                          (l) => `
-                      <tr>
-                        <td>${escapeHtml(l.timestamp)}</td>
-                        <td><strong>${escapeHtml(l.actor)}</strong></td>
-                        <td>${escapeHtml(l.action)}</td>
-                        <td>${escapeHtml(l.details)}</td>
-                      </tr>
-                    `
-                        )
-                        .join("")
-                    : `<tr><td colspan="4">No activity recorded yet.</td></tr>`
-                }
-              </tbody>
-            </table>
-          </div>
-        `;
+        container.innerHTML =
+          '<div class="kpi-grid">' +
+            '<div class="kpi-card"><small>Total ITR Applications</small><div class="kpi-val">' + applications.length + '</div></div>' +
+            '<div class="kpi-card"><small>Paid Checkouts</small><div class="kpi-val">' + paidApps.length + '</div></div>' +
+            '<div class="kpi-card"><small>Recorded Collections</small><div class="kpi-val">₹' + totalCollected.toFixed(0) + '</div></div>' +
+            '<div class="kpi-card"><small>Open Tickets</small><div class="kpi-val">' + openTickets + '</div></div>' +
+          '</div>' +
+          '<h4 style="margin-bottom:8px;">Recent Activity Log</h4>' +
+          '<div class="data-table-wrap"><table class="data-table"><thead><tr>' +
+            '<th>Time</th><th>Actor</th><th>Action</th><th>Details</th>' +
+          '</tr></thead><tbody>' +
+          (auditLogs.length
+            ? auditLogs
+                .slice(0, 15)
+                .map(
+                  (l) =>
+                    "<tr>" +
+                      "<td>" + escapeHtml(l.timestamp) + "</td>" +
+                      "<td><strong>" + escapeHtml(l.actor) + "</strong></td>" +
+                      "<td>" + escapeHtml(l.action) + "</td>" +
+                      "<td>" + escapeHtml(l.details) + "</td>" +
+                    "</tr>"
+                )
+                .join("")
+            : '<tr><td colspan="4">No activity recorded yet.</td></tr>') +
+          "</tbody></table></div>";
       } else if (currentAdminTab === "applications") {
         if (!applications.length) {
-          container.innerHTML = `<div class="info-box">No ITR applications submitted yet.</div>`;
+          container.innerHTML = '<div class="info-box">No ITR applications submitted yet.</div>';
           return;
         }
-        container.innerHTML = `
-          <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
-            <button type="button" class="btn-sm primary" onclick="exportApplicationsCSV()">Export Applications CSV</button>
-            <button type="button" class="btn-sm danger" onclick="clearAllApplications()">Clear All Applications</button>
-          </div>
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>App ID</th>
-                  <th>Client</th>
-                  <th>PAN / Aadhaar</th>
-                  <th>Contact</th>
-                  <th>Payment</th>
-                  <th>Filing Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${applications
-                  .map(
-                    (a) => `
-                  <tr>
-                    <td><strong>${escapeHtml(a.id)}</strong><br><small>${escapeHtml(a.submittedAt)}</small></td>
-                    <td>${escapeHtml(a.client.fullName)}<br><small>${escapeHtml(a.client.userType)}</small></td>
-                    <td>PAN: <strong>${escapeHtml(a.client.pan)}</strong><br><small>Aadhaar: ${escapeHtml(a.client.aadhaar)}</small></td>
-                    <td>${escapeHtml(a.client.mobile)}<br><small>${escapeHtml(a.client.email)}</small></td>
-                    <td>
-                      <span class="status-pill ${a.payment.paid ? "" : "unpaid"}">${escapeHtml(a.payment.status)}</span><br>
-                      <small>₹${escapeHtml(a.payment.amount)} ${a.payment.paymentId ? `• ${escapeHtml(a.payment.paymentId)}` : ""}</small>
-                    </td>
-                    <td>
-                      <select class="form-select" style="min-width:130px;" onchange="updateApplicationStatus('${a.id}', this.value)">
-                        ${["Submitted", "Under Review", "ITR Filed", "e-Verified", "On Hold"].map(
-                          (st) => `<option value="${st}" ${a.status === st ? "selected" : ""}>${st}</option>`
-                        )}
-                      </select>
-                    </td>
-                    <td>
-                      <button type="button" class="btn-sm" onclick="printApplicationReceipt('${a.id}')">Receipt</button>
-                      <button type="button" class="btn-sm danger" onclick="deleteApplication('${a.id}')">Delete</button>
-                    </td>
-                  </tr>
-                `
-                  )
-                  .join("")}
-              </tbody>
-            </table>
-          </div>
-        `;
+        container.innerHTML =
+          '<div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn-sm primary" id="exportCsvBtn">Export Applications CSV</button>' +
+            '<button type="button" class="btn-sm danger" id="clearAppsBtn">Clear All Applications</button>' +
+          '</div>' +
+          '<div class="data-table-wrap"><table class="data-table"><thead><tr>' +
+            '<th>App ID</th><th>Client</th><th>PAN / Aadhaar</th><th>Contact</th><th>Payment</th><th>Filing Status</th><th>Action</th>' +
+          '</tr></thead><tbody>' +
+          applications
+            .map((a) => {
+              const pillClass = a.payment && a.payment.paid ? "" : "unpaid";
+              const statuses = ["Submitted", "Under Review", "ITR Filed", "e-Verified", "On Hold"];
+              const opts = statuses
+                .map((st) => '<option value="' + st + '" ' + (a.status === st ? "selected" : "") + '>' + st + "</option>")
+                .join("");
+              return (
+                "<tr>" +
+                  "<td><strong>" + escapeHtml(a.id) + "</strong><br><small>" + escapeHtml(a.submittedAt) + "</small></td>" +
+                  "<td>" + escapeHtml(a.client.fullName) + "<br><small>" + escapeHtml(a.client.userType) + "</small></td>" +
+                  "<td>PAN: <strong>" + escapeHtml(a.client.pan) + "</strong><br><small>Aadhaar: " + escapeHtml(a.client.aadhaar) + "</small></td>" +
+                  "<td>" + escapeHtml(a.client.mobile) + "<br><small>" + escapeHtml(a.client.email) + "</small></td>" +
+                  "<td><span class="status-pill " + pillClass + "">" + escapeHtml(a.payment.status) + "</span><br><small>₹" + escapeHtml(a.payment.amount) + (a.payment.paymentId ? " • " + escapeHtml(a.payment.paymentId) : "") + "</small></td>" +
+                  "<td><select class="form-select" style="min-width:130px;" data-status-app="" + escapeHtml(a.id) + "">" + opts + "</select></td>" +
+                  "<td><button type="button" class="btn-sm" data-admin-print="" + escapeHtml(a.id) + "">Receipt</button> <button type="button" class="btn-sm danger" data-del-app="" + escapeHtml(a.id) + "">Delete</button></td>" +
+                "</tr>"
+              );
+            })
+            .join("") +
+          "</tbody></table></div>";
+
+        document.getElementById("exportCsvBtn")?.addEventListener("click", exportApplicationsCSV);
+        document.getElementById("clearAppsBtn")?.addEventListener("click", clearAllApplications);
+        container.querySelectorAll("[data-status-app]").forEach((sel) => {
+          sel.addEventListener("change", () => updateApplicationStatus(sel.getAttribute("data-status-app"), sel.value));
+        });
+        container.querySelectorAll("[data-admin-print]").forEach((btn) => {
+          btn.addEventListener("click", () => printApplicationReceipt(btn.getAttribute("data-admin-print")));
+        });
+        container.querySelectorAll("[data-del-app]").forEach((btn) => {
+          btn.addEventListener("click", () => deleteApplication(btn.getAttribute("data-del-app")));
+        });
       } else if (currentAdminTab === "pricing") {
-        container.innerHTML = `
-          <form onsubmit="savePricingConfig(event)" class="grid-3">
-            <div class="field-group">
-              <label class="field-label-row">Current Year Base Price (₹)</label>
-              <input id="cfgCurrentPrice" type="number" step="0.01" class="form-control" value="${appConfig.currentYearPrice}" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Back Year (ITR-U) Base Price (₹)</label>
-              <input id="cfgBackPrice" type="number" step="0.01" class="form-control" value="${appConfig.backYearPrice}" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">GST Rate (%)</label>
-              <input id="cfgGstRate" type="number" step="0.1" class="form-control" value="${appConfig.gstRate}" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Partner Margin — Current Year (₹)</label>
-              <input id="cfgDiscCurrent" type="number" step="1" class="form-control" value="${appConfig.partnerDiscountCurrent}" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Partner Margin — Back Year (₹)</label>
-              <input id="cfgDiscBack" type="number" step="1" class="form-control" value="${appConfig.partnerDiscountBack}" required />
-            </div>
-            <div class="field-group" style="justify-content:flex-end;">
-              <button type="submit" class="btn-sm primary" style="height:36px;">Save Pricing &amp; Margin</button>
-            </div>
-          </form>
-        `;
+        container.innerHTML =
+          '<form id="pricingForm" class="grid-3">' +
+            '<div class="field-group"><label class="field-label-row">Current Year Base Price (₹)</label><input id="cfgCurrentPrice" type="number" step="0.01" class="form-control" value="' + appConfig.currentYearPrice + '" required /></div>' +
+            '<div class="field-group"><label class="field-label-row">Back Year (ITR-U) Base Price (₹)</label><input id="cfgBackPrice" type="number" step="0.01" class="form-control" value="' + appConfig.backYearPrice + '" required /></div>' +
+            '<div class="field-group"><label class="field-label-row">GST Rate (%)</label><input id="cfgGstRate" type="number" step="0.1" class="form-control" value="' + appConfig.gstRate + '" required /></div>' +
+            '<div class="field-group"><label class="field-label-row">Partner Margin — Current Year (₹)</label><input id="cfgDiscCurrent" type="number" step="1" class="form-control" value="' + appConfig.partnerDiscountCurrent + '" required /></div>' +
+            '<div class="field-group"><label class="field-label-row">Partner Margin — Back Year (₹)</label><input id="cfgDiscBack" type="number" step="1" class="form-control" value="' + appConfig.partnerDiscountBack + '" required /></div>' +
+            '<div class="field-group" style="justify-content:flex-end;"><button type="submit" class="btn-sm primary" style="height:36px;">Save Pricing &amp; Margin</button></div>' +
+          '</form>';
+
+        document.getElementById("pricingForm")?.addEventListener("submit", savePricingConfig);
       } else if (currentAdminTab === "razorpay") {
         const rzp = appConfig.razorpay;
-        container.innerHTML = `
-          <div class="notice-box">
-            Enter your <strong>Razorpay Key ID</strong> (<code>rzp_test_...</code> for testing or <code>rzp_live_...</code> for live payments). Never put a Razorpay Secret Key inside client-side HTML; use a Verification Webhook URL on your backend server if needed.
-          </div>
-          <form onsubmit="saveRazorpayConfig(event)" class="grid-2">
-            <div class="field-group">
-              <label class="field-label-row">Razorpay Checkout Status</label>
-              <select id="rzpEnabled" class="form-select">
-                <option value="true" ${rzp.enabled ? "selected" : ""}>Enabled (Razorpay Checkout)</option>
-                <option value="false" ${!rzp.enabled ? "selected" : ""}>Disabled</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Environment Mode</label>
-              <select id="rzpMode" class="form-select">
-                <option value="test" ${rzp.mode === "test" ? "selected" : ""}>Test Mode</option>
-                <option value="live" ${rzp.mode === "live" ? "selected" : ""}>Live Mode</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Razorpay Key ID</label>
-              <input id="rzpKeyId" type="text" class="form-control" placeholder="rzp_test_xxxxxxxxxx or rzp_live_xxxxxxxxxx" value="${escapeHtml(rzp.keyId || "")}" />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Amount Charged to Customer</label>
-              <select id="rzpChargeMode" class="form-select">
-                <option value="net" ${rzp.chargeMode === "net" ? "selected" : ""}>Net Payable Amount (After Partner Margin if Partner)</option>
-                <option value="gross" ${rzp.chargeMode === "gross" ? "selected" : ""}>Gross Total ITR Fees (Before Partner Margin)</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Checkout Display Name</label>
-              <input id="rzpMerchantName" type="text" class="form-control" value="${escapeHtml(rzp.merchantName || "Ektab Computer")}" />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Payment Description</label>
-              <input id="rzpDescription" type="text" class="form-control" value="${escapeHtml(rzp.description || "Income Tax Return (ITR) Filing Fee")}" />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Backend Payment Verification URL (Optional)</label>
-              <input id="rzpVerifyUrl" type="url" class="form-control" placeholder="https://your-server.com/api/verify-razorpay" value="${escapeHtml(rzp.verifyUrl || "")}" />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">If Key ID Is Empty</label>
-              <select id="rzpAllowPayLater" class="form-select">
-                <option value="false" ${!rzp.allowPayLater ? "selected" : ""}>Block Submission Until Key ID Is Set</option>
-                <option value="true" ${rzp.allowPayLater ? "selected" : ""}>Allow Saving as Unpaid</option>
-              </select>
-            </div>
-            <div class="field-group" style="grid-column:1/-1;flex-direction:row;gap:10px;margin-top:6px;">
-              <button type="submit" class="btn-sm primary">Save Razorpay Settings</button>
-              <button type="button" class="btn-sm" onclick="testRazorpayPopup()">Test Razorpay Popup</button>
-            </div>
-          </form>
-        `;
+        container.innerHTML =
+          '<div class="notice-box">Enter your <strong>Razorpay Key ID</strong> (<code>rzp_test_...</code> for testing or <code>rzp_live_...</code> for live payments). Never put a Razorpay Secret Key inside client-side HTML; use a Verification Webhook URL on your backend server if needed.</div>' +
+          '<form id="razorpayForm" class="grid-2">' +
+            '<div class="field-group"><label class="field-label-row">Razorpay Checkout Status</label><select id="rzpEnabled" class="form-select"><option value="true" ' + (rzp.enabled ? "selected" : "") + '>Enabled (Razorpay Checkout)</option><option value="false" ' + (!rzp.enabled ? "selected" : "") + '>Disabled</option></select></div>' +
+            '<div class="field-group"><label class="field-label-row">Environment Mode</label><select id="rzpMode" class="form-select"><option value="test" ' + (rzp.mode === "test" ? "selected" : "") + '>Test Mode</option><option value="live" ' + (rzp.mode === "live" ? "selected" : "") + '>Live Mode</option></select></div>' +
+            '<div class="field-group"><label class="field-label-row">Razorpay Key ID</label><input id="rzpKeyId" type="text" class="form-control" placeholder="rzp_test_xxxxxxxxxx or rzp_live_xxxxxxxxxx" value="' + escapeHtml(rzp.keyId || "") + '" /></div>' +
+            '<div class="field-group"><label class="field-label-row">Amount Charged to Customer</label><select id="rzpChargeMode" class="form-select"><option value="net" ' + (rzp.chargeMode === "net" ? "selected" : "") + '>Net Payable Amount (After Partner Margin if Partner)</option><option value="gross" ' + (rzp.chargeMode === "gross" ? "selected" : "") + '>Gross Total ITR Fees (Before Partner Margin)</option></select></div>' +
+            '<div class="field-group"><label class="field-label-row">Checkout Display Name</label><input id="rzpMerchantName" type="text" class="form-control" value="' + escapeHtml(rzp.merchantName || "Ektab Computer") + '" /></div>' +
+            '<div class="field-group"><label class="field-label-row">Payment Description</label><input id="rzpDescription" type="text" class="form-control" value="' + escapeHtml(rzp.description || "Income Tax Return (ITR) Filing Fee") + '" /></div>' +
+            '<div class="field-group"><label class="field-label-row">Backend Payment Verification URL (Optional)</label><input id="rzpVerifyUrl" type="url" class="form-control" placeholder="https://your-server.com/api/verify-razorpay" value="' + escapeHtml(rzp.verifyUrl || "") + '" /></div>' +
+            '<div class="field-group"><label class="field-label-row">If Key ID Is Empty</label><select id="rzpAllowPayLater" class="form-select"><option value="false" ' + (!rzp.allowPayLater ? "selected" : "") + '>Block Submission Until Key ID Is Set</option><option value="true" ' + (rzp.allowPayLater ? "selected" : "") + '>Allow Saving as Unpaid</option></select></div>' +
+            '<div class="field-group" style="grid-column:1/-1;flex-direction:row;gap:10px;margin-top:6px;"><button type="submit" class="btn-sm primary">Save Razorpay Settings</button><button type="button" class="btn-sm" id="testRzpBtn">Test Razorpay Popup</button></div>' +
+          '</form>';
+
+        document.getElementById("razorpayForm")?.addEventListener("submit", saveRazorpayConfig);
+        document.getElementById("testRzpBtn")?.addEventListener("click", testRazorpayPopup);
       } else if (currentAdminTab === "cms") {
-        container.innerHTML = `
-          <form onsubmit="saveCmsConfig(event)" class="grid-2">
-            <div class="field-group">
-              <label class="field-label-row">Brand Prefix</label>
-              <input id="cmsBrandName" type="text" class="form-control" value="${escapeHtml(appConfig.brandName)}" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Brand Suffix</label>
-              <input id="cmsBrandSuffix" type="text" class="form-control" value="${escapeHtml(appConfig.brandSuffix)}" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Center Badge Title</label>
-              <input id="cmsCenterTag" type="text" class="form-control" value="${escapeHtml(appConfig.centerTag)}" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Center Sub-label</label>
-              <input id="cmsCenterSub" type="text" class="form-control" value="${escapeHtml(appConfig.centerSub)}" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Banner Title</label>
-              <input id="cmsBannerTitle" type="text" class="form-control" value="${escapeHtml(appConfig.bannerTitle)}" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Banner Badge &amp; Validity</label>
-              <div class="grid-2" style="gap:8px;">
-                <input id="cmsBannerBadge" type="text" class="form-control" value="${escapeHtml(appConfig.bannerBadge)}" />
-                <input id="cmsBannerValidity" type="text" class="form-control" value="${escapeHtml(appConfig.bannerValidity)}" />
-              </div>
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Hero Heading</label>
-              <input id="cmsHeroHeading" type="text" class="form-control" value="${escapeHtml(appConfig.heroHeading)}" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Helpline Number</label>
-              <input id="cmsHelpline" type="text" class="form-control" placeholder="Enter helpline number" value="${escapeHtml(appConfig.helpline || "")}" />
-            </div>
-            <div class="field-group" style="grid-column:1/-1;margin-top:6px;">
-              <button type="submit" class="btn-sm primary">Save Banner &amp; Branding</button>
-            </div>
-          </form>
-        `;
+        container.innerHTML =
+          '<form id="cmsForm" class="grid-2">' +
+            '<div class="field-group"><label class="field-label-row">Brand Prefix</label><input id="cmsBrandName" type="text" class="form-control" value="' + escapeHtml(appConfig.brandName) + '" required /></div>' +
+            '<div class="field-group"><label class="field-label-row">Brand Suffix</label><input id="cmsBrandSuffix" type="text" class="form-control" value="' + escapeHtml(appConfig.brandSuffix) + '" required /></div>' +
+            '<div class="field-group"><label class="field-label-row">Center Badge Title</label><input id="cmsCenterTag" type="text" class="form-control" value="' + escapeHtml(appConfig.centerTag) + '" required /></div>' +
+            '<div class="field-group"><label class="field-label-row">Center Sub-label</label><input id="cmsCenterSub" type="text" class="form-control" value="' + escapeHtml(appConfig.centerSub) + '" required /></div>' +
+            '<div class="field-group"><label class="field-label-row">Banner Title</label><input id="cmsBannerTitle" type="text" class="form-control" value="' + escapeHtml(appConfig.bannerTitle) + '" required /></div>' +
+            '<div class="field-group"><label class="field-label-row">Banner Badge &amp; Validity</label><div class="grid-2" style="gap:8px;"><input id="cmsBannerBadge" type="text" class="form-control" value="' + escapeHtml(appConfig.bannerBadge) + '" /><input id="cmsBannerValidity" type="text" class="form-control" value="' + escapeHtml(appConfig.bannerValidity) + '" /></div></div>' +
+            '<div class="field-group"><label class="field-label-row">Hero Heading</label><input id="cmsHeroHeading" type="text" class="form-control" value="' + escapeHtml(appConfig.heroHeading) + '" required /></div>' +
+            '<div class="field-group"><label class="field-label-row">Helpline Number</label><input id="cmsHelpline" type="text" class="form-control" placeholder="Enter helpline number" value="' + escapeHtml(appConfig.helpline || "") + '" /></div>' +
+            '<div class="field-group" style="grid-column:1/-1;margin-top:6px;"><button type="submit" class="btn-sm primary">Save Banner &amp; Branding</button></div>' +
+          '</form>';
+
+        document.getElementById("cmsForm")?.addEventListener("submit", saveCmsConfig);
       } else if (currentAdminTab === "tickets") {
-        container.innerHTML = `
-          <form onsubmit="saveWebhookConfig(event)" class="grid-2" style="margin-bottom:18px;">
-            <div class="field-group">
-              <label class="field-label-row">Submission Webhook / API POST URL (Optional)</label>
-              <input id="cfgWebhookUrl" type="url" class="form-control" placeholder="https://your-api.example.com/itr-submissions" value="${escapeHtml(appConfig.webhookUrl || "")}" />
-            </div>
-            <div class="field-group" style="justify-content:flex-end;">
-              <button type="submit" class="btn-sm primary" style="height:36px;">Save Webhook URL</button>
-            </div>
-          </form>
-          <h4 style="margin-bottom:8px;">Support Tickets</h4>
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead><tr><th>ID</th><th>From</th><th>Subject &amp; Message</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody>
-                ${
-                  tickets.length
-                    ? tickets
-                        .map(
-                          (t) => `
-                      <tr>
-                        <td><strong>${escapeHtml(t.id)}</strong><br><small>${escapeHtml(t.createdAt)}</small></td>
-                        <td>${escapeHtml(t.name)}<br><small>${escapeHtml(t.contact)}</small></td>
-                        <td><strong>${escapeHtml(t.subject)}</strong><br>${escapeHtml(t.message)}</td>
-                        <td><span class="status-pill ${t.status === "Open" ? "pending" : ""}">${escapeHtml(t.status)}</span></td>
-                        <td>
-                          <button type="button" class="btn-sm" onclick="toggleTicketStatus('${t.id}')">
-                            ${t.status === "Open" ? "Mark Resolved" : "Reopen"}
-                          </button>
-                        </td>
-                      </tr>
-                    `
-                        )
-                        .join("")
-                    : `<tr><td colspan="5">No tickets submitted yet.</td></tr>`
-                }
-              </tbody>
-            </table>
-          </div>
-        `;
+        container.innerHTML =
+          '<form id="webhookForm" class="grid-2" style="margin-bottom:18px;">' +
+            '<div class="field-group"><label class="field-label-row">Submission Webhook / API POST URL (Optional)</label><input id="cfgWebhookUrl" type="url" class="form-control" placeholder="https://your-api.example.com/itr-submissions" value="' + escapeHtml(appConfig.webhookUrl || "") + '" /></div>' +
+            '<div class="field-group" style="justify-content:flex-end;"><button type="submit" class="btn-sm primary" style="height:36px;">Save Webhook URL</button></div>' +
+          '</form>' +
+          '<h4 style="margin-bottom:8px;">Support Tickets</h4>' +
+          '<div class="data-table-wrap"><table class="data-table"><thead><tr>' +
+            '<th>ID</th><th>From</th><th>Subject &amp; Message</th><th>Status</th><th>Action</th>' +
+          '</tr></thead><tbody>' +
+          (tickets.length
+            ? tickets
+                .map(
+                  (t) =>
+                    "<tr>" +
+                      "<td><strong>" + escapeHtml(t.id) + "</strong><br><small>" + escapeHtml(t.createdAt) + "</small></td>" +
+                      "<td>" + escapeHtml(t.name) + "<br><small>" + escapeHtml(t.contact) + "</small></td>" +
+                      "<td><strong>" + escapeHtml(t.subject) + "</strong><br>" + escapeHtml(t.message) + "</td>" +
+                      "<td><span class="status-pill " + (t.status === "Open" ? "pending" : "") + "">" + escapeHtml(t.status) + "</span></td>" +
+                      "<td><button type="button" class="btn-sm" data-toggle-ticket="" + escapeHtml(t.id) + "">" + (t.status === "Open" ? "Mark Resolved" : "Reopen") + "</button></td>" +
+                    "</tr>"
+                )
+                .join("")
+            : '<tr><td colspan="5">No tickets submitted yet.</td></tr>') +
+          "</tbody></table></div>";
+
+        document.getElementById("webhookForm")?.addEventListener("submit", saveWebhookConfig);
+        container.querySelectorAll("[data-toggle-ticket]").forEach((btn) => {
+          btn.addEventListener("click", () => toggleTicketStatus(btn.getAttribute("data-toggle-ticket")));
+        });
       } else if (currentAdminTab === "security") {
-        container.innerHTML = `
-          <div class="notice-box">
-            Update both your <strong>Admin ID</strong> and <strong>Admin Password</strong> below. Both fields are required every time you log in to the Admin Panel.
-          </div>
-          <form onsubmit="updateAdminCredentials(event)" class="grid-2" style="max-width:680px;">
-            <div class="field-group">
-              <label class="field-label-row">New Admin ID <span class="req">*</span></label>
-              <input id="newAdminIdInput" type="text" class="form-control" value="${escapeHtml(adminAuth.adminId)}" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">New Admin Password <span class="req">*</span></label>
-              <input id="newAdminPassInput" type="password" class="form-control" minlength="6" placeholder="At least 6 characters" required />
-            </div>
-            <div class="field-group">
-              <label class="field-label-row">Confirm New Admin Password <span class="req">*</span></label>
-              <input id="confirmAdminPassInput" type="password" class="form-control" minlength="6" placeholder="Re-enter new password" required />
-            </div>
-            <div class="field-group" style="justify-content:flex-end;">
-              <button type="submit" class="btn-sm primary" style="height:36px;">Update Admin ID &amp; Password</button>
-            </div>
-          </form>
-        `;
+        container.innerHTML =
+          '<div class="notice-box">Update both your <strong>Admin ID</strong> and <strong>Admin Password</strong> below. Both fields are required every time you log in to the Admin Panel.</div>' +
+          '<form id="securityForm" class="grid-2" style="max-width:680px;">' +
+            '<div class="field-group"><label class="field-label-row">New Admin ID <span class="req">*</span></label><input id="newAdminIdInput" type="text" class="form-control" value="' + escapeHtml(adminAuth.adminId) + '" required /></div>' +
+            '<div class="field-group"><label class="field-label-row">New Admin Password <span class="req">*</span></label><input id="newAdminPassInput" type="password" class="form-control" minlength="6" placeholder="At least 6 characters" required /></div>' +
+            '<div class="field-group"><label class="field-label-row">Confirm New Admin Password <span class="req">*</span></label><input id="confirmAdminPassInput" type="password" class="form-control" minlength="6" placeholder="Re-enter new password" required /></div>' +
+            '<div class="field-group" style="justify-content:flex-end;"><button type="submit" class="btn-sm primary" style="height:36px;">Update Admin ID &amp; Password</button></div>' +
+          '</form>';
+
+        document.getElementById("securityForm")?.addEventListener("submit", updateAdminCredentials);
       }
     }
 
@@ -2984,19 +2796,20 @@
 
     function saveRazorpayConfig(e) {
       e.preventDefault();
+      const portalFullName = (appConfig.brandName + " " + appConfig.brandSuffix).trim();
       appConfig.razorpay = {
         enabled: document.getElementById("rzpEnabled").value === "true",
         mode: document.getElementById("rzpMode").value,
         keyId: document.getElementById("rzpKeyId").value.trim(),
         chargeMode: document.getElementById("rzpChargeMode").value,
-        merchantName: document.getElementById("rzpMerchantName").value.trim() || `${appConfig.brandName} ${appConfig.brandSuffix}`.trim(),
+        merchantName: document.getElementById("rzpMerchantName").value.trim() || portalFullName,
         description: document.getElementById("rzpDescription").value.trim() || "Income Tax Return (ITR) Filing Fee",
         verifyUrl: document.getElementById("rzpVerifyUrl").value.trim(),
         allowPayLater: document.getElementById("rzpAllowPayLater").value === "true"
       };
       saveJSON(STORAGE_KEYS.CONFIG, appConfig);
       recalculateFees();
-      recordAudit(activeAdminUserId, "Updated Razorpay Config", `Mode: ${appConfig.razorpay.mode}, Enabled: ${appConfig.razorpay.enabled}`);
+      recordAudit(activeAdminUserId, "Updated Razorpay Config", "Mode: " + appConfig.razorpay.mode + ", Enabled: " + appConfig.razorpay.enabled);
       showToast("Razorpay settings saved.");
     }
 
@@ -3018,7 +2831,7 @@
         description: "Test Checkout Verification (₹1.00)",
         theme: { color: "#0f766e" },
         handler: function (res) {
-          showToast(`Test payment succeeded: ${res.razorpay_payment_id}`);
+          showToast("Test payment succeeded: " + res.razorpay_payment_id);
         }
       });
       rzp.open();
@@ -3054,8 +2867,8 @@
       if (idx === -1) return;
       applications[idx].status = status;
       saveJSON(STORAGE_KEYS.APPS, applications);
-      recordAudit(activeAdminUserId, "Updated Application Status", `${appId} -> ${status}`);
-      showToast(`Status updated to ${status}.`);
+      recordAudit(activeAdminUserId, "Updated Application Status", appId + " -> " + status);
+      showToast("Status updated to " + status + ".");
     }
 
     function deleteApplication(appId) {
@@ -3064,7 +2877,7 @@
       document.getElementById("footerAppCount").textContent = String(applications.length);
       recordAudit(activeAdminUserId, "Deleted Application", appId);
       renderAdminTabContent();
-      showToast(`Deleted ${appId}.`);
+      showToast("Deleted " + appId + ".");
     }
 
     function clearAllApplications() {
@@ -3081,7 +2894,7 @@
       if (idx === -1) return;
       tickets[idx].status = tickets[idx].status === "Open" ? "Resolved" : "Open";
       saveJSON(STORAGE_KEYS.TICKETS, tickets);
-      recordAudit(activeAdminUserId, "Updated Ticket", `${ticketId} -> ${tickets[idx].status}`);
+      recordAudit(activeAdminUserId, "Updated Ticket", ticketId + " -> " + tickets[idx].status);
       renderAdminTabContent();
     }
 
@@ -3109,10 +2922,10 @@
         credentialHash: simpleSaltedHash(newId, newPass)
       };
       activeAdminUserId = newId;
-      sessionStorage.setItem("ektab_itr_admin_uid", activeAdminUserId);
+      setSessionItem("ektab_itr_admin_uid", activeAdminUserId);
       saveJSON(STORAGE_KEYS.AUTH, adminAuth);
-      document.getElementById("adminSessionInfo").textContent = `Logged in Admin ID: ${activeAdminUserId}`;
-      recordAudit(activeAdminUserId, "Updated Admin Credentials", `Admin ID set to ${newId}`);
+      document.getElementById("adminSessionInfo").textContent = "Logged in Admin ID: " + activeAdminUserId;
+      recordAudit(activeAdminUserId, "Updated Admin Credentials", "Admin ID set to " + newId);
       document.getElementById("newAdminPassInput").value = "";
       document.getElementById("confirmAdminPassInput").value = "";
       showToast("Admin ID and Admin Password updated.");
@@ -3154,9 +2967,8 @@
         a.payment.paymentId || ""
       ]);
       const csv = [headers, ...rows]
-        .map((r) => r.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
-        .join("
-");
+        .map((r) => r.map((cell) => '"' + String(cell ?? "").replace(/"/g, '""') + '"').join(","))
+        .join("\n");
 
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -3171,17 +2983,16 @@
     }
 
     function downloadUpdatedHtml() {
-      const safeConfig = JSON.parse(JSON.stringify(appConfig));
-      const safeAuth = JSON.parse(JSON.stringify(adminAuth));
-      let source = "<!DOCTYPE html>
-" + document.documentElement.outerHTML;
+      const safeConfig = safeClone(appConfig);
+      const safeAuth = safeClone(adminAuth);
+      let source = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       source = source.replace(
         /let appConfig = Object\.assign\([\s\S]*?\);/,
-        `let appConfig = Object.assign({}, structuredClone(DEFAULT_CONFIG), ${JSON.stringify(safeConfig)});`
+        "let appConfig = Object.assign({}, safeClone(DEFAULT_CONFIG), " + JSON.stringify(safeConfig) + ");"
       );
       source = source.replace(
         /let adminAuth = Object\.assign\([\s\S]*?\);/,
-        `let adminAuth = Object.assign({}, structuredClone(DEFAULT_AUTH), ${JSON.stringify(safeAuth)});`
+        "let adminAuth = Object.assign({}, safeClone(DEFAULT_AUTH), " + JSON.stringify(safeAuth) + ");"
       );
 
       const blob = new Blob([source], { type: "text/html;charset=utf-8;" });
@@ -3197,23 +3008,155 @@
       showToast("Downloaded updated index.html for GitHub upload.");
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
+    /* Bind All Event Listeners Cleanly */
+    function bindEvents() {
+      document.getElementById("brandHomeBtn")?.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("navTaxServices")?.addEventListener("click", () => openInfoModal("tax-services"));
+      document.getElementById("navFeePass")?.addEventListener("click", () => openInfoModal("fee-pass"));
+      document.getElementById("navLangBtn")?.addEventListener("click", () => openInfoModal("language"));
+      document.getElementById("navRaiseTicket")?.addEventListener("click", openTicketModal);
+      document.getElementById("navDashboardBtn")?.addEventListener("click", () => openUserDashboard("status"));
+      document.getElementById("navAdminBtn")?.addEventListener("click", openAdminGate);
+
+      document.getElementById("addBankRowBtn")?.addEventListener("click", () => addBankRow());
+      document.getElementById("clearDocsBadgeBtn")?.addEventListener("click", clearDocuments);
+      document.getElementById("addDocsBtn")?.addEventListener("click", () => document.getElementById("docFileInput").click());
+      document.getElementById("docFileInput")?.addEventListener("change", handleFilesSelected);
+
+      document.querySelectorAll('input[name="userType"]').forEach((el) => {
+        el.addEventListener("change", recalculateFees);
+      });
+      document.querySelectorAll('input[name="taxYearType"]').forEach((el) => {
+        el.addEventListener("change", applyConfigToUI);
+      });
+
+      document.getElementById("footerStatusBtn")?.addEventListener("click", () => openUserDashboard("status"));
+      document.getElementById("footerDocsBtn")?.addEventListener("click", () => openUserDashboard("docs"));
+      document.getElementById("footerTicketBtn")?.addEventListener("click", openTicketModal);
+      document.getElementById("footerTermsBtn")?.addEventListener("click", () => openInfoModal("terms"));
+      document.getElementById("footerPrivacyBtn")?.addEventListener("click", () => openInfoModal("privacy"));
+
+      document.getElementById("fabBellBtn")?.addEventListener("click", () => openUserDashboard("status"));
+      document.getElementById("fabChatBtn")?.addEventListener("click", openTicketModal);
+
+      document.querySelectorAll("#userDashTabs .tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchUserTab(btn.getAttribute("data-utab")));
+      });
+
+      document.querySelectorAll("#adminDashTabs .tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchAdminTab(btn.getAttribute("data-atab")));
+      });
+
+      document.getElementById("exportUpdatedHtmlBtn")?.addEventListener("click", downloadUpdatedHtml);
+      document.getElementById("logoutAdminBtn")?.addEventListener("click", logoutAdmin);
+
+      document.getElementById("adminLoginForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const enteredId = document.getElementById("adminLoginIdInput").value.trim().toLowerCase();
+        const enteredPass = document.getElementById("adminPasswordInput").value;
+
+        if (!enteredId || !enteredPass) {
+          showToast("Both Admin ID and Admin Password are required.", true);
+          return;
+        }
+
+        const expectedId = String(adminAuth.adminId || "").trim().toLowerCase();
+        const computedHash = simpleSaltedHash(enteredId, enteredPass);
+
+        if (enteredId === expectedId && computedHash === adminAuth.credentialHash) {
+          isAdminLoggedIn = true;
+          activeAdminUserId = adminAuth.adminId;
+          setSessionItem(STORAGE_KEYS.SESSION, "authenticated");
+          setSessionItem("ektab_itr_admin_uid", activeAdminUserId);
+          recordAudit(activeAdminUserId, "Admin Login", "Authenticated with Admin ID and Password");
+          closeModal("adminLoginModal");
+          openAdminDashboard();
+          showToast("Signed in as Admin ID: " + activeAdminUserId);
+        } else {
+          recordAudit(enteredId || "unknown", "Failed Admin Login", "Invalid Admin ID or Password");
+          showToast("Invalid Admin ID or Admin Password.", true);
+        }
+      });
+
+      document.getElementById("ticketForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const ticket = {
+          id: "TKT-" + Date.now().toString(36).toUpperCase(),
+          createdAt: new Date().toLocaleString("en-IN"),
+          name: document.getElementById("ticketName").value.trim(),
+          contact: document.getElementById("ticketContact").value.trim(),
+          subject: document.getElementById("ticketSubject").value,
+          message: document.getElementById("ticketMessage").value.trim(),
+          status: "Open"
+        };
+        tickets.unshift(ticket);
+        saveJSON(STORAGE_KEYS.TICKETS, tickets);
+        recordAudit(ticket.contact, "Support Ticket Created", ticket.id + " — " + ticket.subject);
+        document.getElementById("ticketForm").reset();
+        closeModal("ticketModal");
+        showToast("Ticket " + ticket.id + " submitted.");
+      });
+
+      document.getElementById("itrForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const payload = validateItrForm();
+        if (!payload) return;
+
+        const draftRef = "DRAFT-" + Date.now().toString(36).toUpperCase();
+
+        if (appConfig.razorpay.enabled) {
+          if (!appConfig.razorpay.keyId || !appConfig.razorpay.keyId.trim()) {
+            if (appConfig.razorpay.allowPayLater) {
+              await finalizeApplication(payload, {
+                gateway: "Razorpay",
+                mode: appConfig.razorpay.mode,
+                paid: false,
+                status: "Unpaid (Key Pending)",
+                amount: payload.fees.payableForGateway,
+                paymentId: "",
+                paidAt: ""
+              });
+              return;
+            }
+            showToast("Configure Razorpay Key ID in Admin Panel > Razorpay Gateway before accepting payments.", true);
+            return;
+          }
+          launchRazorpayCheckout(payload, draftRef);
+        } else {
+          await finalizeApplication(payload, {
+            gateway: "Direct / Offline",
+            mode: "disabled",
+            paid: false,
+            status: "Pending Settlement",
+            amount: payload.fees.payableForGateway,
+            paymentId: "",
+            paidAt: ""
+          });
+        }
+      });
+
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) backdrop.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+        }
+      });
     }
 
-    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) backdrop.classList.remove("open");
-      });
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
-      }
-    });
-
     /* Initial Boot */
+    bindEvents();
     addBankRow();
     applyConfigToUI();
   </script>
